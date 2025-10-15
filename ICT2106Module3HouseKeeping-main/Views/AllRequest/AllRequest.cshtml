@@ -1,0 +1,501 @@
+@{
+    ViewData["Title"] = "View All Request";
+}
+
+
+<!-- Page Wrapper -->
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .hidden {
+        position: absolute;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    input[type=checkbox] + label {
+        background-color: white;
+        color: #B3965A;
+    }
+
+    input[type=checkbox]:checked + label {
+        background-color: #B3965A;
+        color: white;
+    }
+
+    /* Button used to open the contact form - fixed at the bottom of the page */
+    .open-button {
+        background-color: #555;
+        color: white;
+        padding: 16px 20px;
+        border: none;
+        cursor: pointer;
+        opacity: 0.8;
+        position: fixed;
+        bottom: 23px;
+        right: 28px;
+        width: 280px;
+    }
+
+    /* The popup form - hidden by default */
+    .form-popup {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        right: 15px;
+        border: 3px solid #f1f1f1;
+        z-index: 9;
+    }
+
+    /* Add styles to the form container */
+    .form-container {
+        max-width: 500px;
+        padding: 10px;
+        background-color: white;
+    }
+
+        /* Full-width input fields */
+        .form-container input[type=text], textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 5px 0 22px 0;
+            border: none;
+            background: #f1f1f1;
+        }
+
+
+
+
+
+            /* When the inputs get focus, do something */
+            .form-container input[type=text]:focus, .form-container input[type=password]:focus {
+                background-color: #ddd;
+                outline: none;
+            }
+
+        /* Set a style for the submit/login button */
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px 20px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        /* Add a red background color to the cancel button */
+        .form-container .cancel {
+            background-color: red;
+        }
+
+        /* Add some hover effects to buttons */
+        .form-container .btn:hover, .open-button:hover {
+            opacity: 1;
+        }
+</style>
+
+<script type="text/javascript">
+    function guestnamesearch() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("guestsearch");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("dataTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[1];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    function search() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchdes");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("dataTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[2];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+
+
+</script>
+
+
+
+<!-- Page Wrapper -->
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+        <!-- Sidebar - Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-area="" asp-controller="Home" asp-action="Index">
+            <div class="sidebar-brand-icon rotate-n-15">
+                <i class="fas fa-broom"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">Housekeeping Module 3</div>
+        </a>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0">
+
+        <!-- Nav Item - Dashboard -->
+        <li class="nav-item active">
+            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <span>Home</span>
+            </a>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+        <!-- modules 3 pages -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseModules3" aria-expanded="true"
+               aria-controls="collapsePages">
+                <i class="fas fa-fw fa-folder"></i>
+                <span>Module 3</span>
+            </a>
+            <div id="collapseModules3" class="collapse" aria-labelledby="headingModules3" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <!--Team 5's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="GuestRoom" asp-action="GuestRoomList">Guest Room</a>
+                    <a class="collapse-item" asp-area="" asp-controller="PublicArea" asp-action="PublicAreaList">Public Area</a>
+                    <a class="collapse-item" asp-area="" asp-controller="BarFridge" asp-action="BarFridgeList">Bar Fridge</a>
+
+                    <!--Team 8's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="StaffManagement" asp-action="ManageStaff">Manage Staff</a>
+                    <a class="collapse-item" asp-area="" asp-controller="Notification" asp-action="PersonalSchedulePage">Complete Assignment</a>
+                    <a class="collapse-item" asp-area="" asp-controller="Scheduler" asp-action="OverallSchedulePage">Overall Schedule</a>
+
+                    <!--Team 3's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="AllRequest" asp-action="Index">Requests</a>
+
+                </div>
+            </div>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider d-none d-md-block">
+
+        <!-- Sidebar Toggler (Sidebar) -->
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+
+    </ul>
+    <!-- End of Sidebar -->
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                <!-- Sidebar Toggle (Topbar) -->
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <!-- Topbar Navbar -->
+                <h1>All Requests</h1>
+
+                <ul class="navbar-nav ml-auto">
+
+                    <div class="topbar-divider d-none d-sm-block"></div>
+
+                    <!-- Nav Item - User Information -->
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            <!-- must throw the database name here-->
+
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">@ViewBag.name</span>
+
+
+                            <img class="img-profile rounded-circle" src="https://source.unsplash.com/QAB-WJcbgJk/60x60">
+                        </a>
+                        <!-- Dropdown - User Information -->
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Settings
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Activity Log
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+
+                </ul>
+
+            </nav>
+            <!-- End of Topbar -->
+            <!-- Begin Page Content -->
+            <a type="button"
+               class="btn btn-success"
+               href="#createrequest"
+               data-toggle="modal"
+               style="float: right; margin-right:16px">
+                Create Request
+            </a>
+            <div class="container-fluid">
+
+                <!-- Page Heading -->
+                <div class="row">
+
+                    <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+
+                        <div class="input-group">
+
+                            <input type="text" class="form-control bg-light border-0 small" onkeyup="guestnamesearch()" placeholder="Search by guest name" size="70"
+                                   aria-label="Search" aria-describedby="basic-addon2" id="guestsearch">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" onkeyup="search()" placeholder="Search by description" size="70"
+                                   aria-label="Search" aria-describedby="basic-addon2" id="searchdes">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="row">
+                            <p> Floor: &nbsp; </p>
+                            <input type="checkbox" class="hidden" name="cb" id="cb1"><label for="cb1" onclick="floorfilter()">&nbsp;&nbsp;<h3>1</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb2"><label for="cb2">&nbsp;&nbsp;<h3>2</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb3"><label for="cb3">&nbsp;&nbsp;<h3>3</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb4"><label for="cb4">&nbsp;&nbsp;<h3>4</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb5"><label for="cb5">&nbsp;&nbsp;<h3>5</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb6"><label for="cb6">&nbsp;&nbsp;<h3>6</h3> &nbsp; &nbsp;</label>&nbsp;
+
+
+                            &nbsp;  <p> Type: &nbsp; </p>
+                            <input type="checkbox" class="hidden" name="cbt1" id="cbt1"><label for="cbt1">&nbsp;&nbsp;General &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cbt2" id="cbt2"><label for="cbt2">&nbsp;&nbsp;Room Service &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cbt3" id="cbt3"><label for="cbt3">&nbsp;&nbsp;Laundry &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cbt4" id="cbt4"><label for="cbt4">&nbsp;&nbsp;Maintenance &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cbt5" id="cbt5"><label for="cbt5">&nbsp;&nbsp;Lost and Found &nbsp; &nbsp;</label>&nbsp;
+                            <br />
+                        </div>
+
+
+
+                    </form>
+
+
+                </div>
+                <br />
+
+
+                <div class="modal fade" id="createrequest">
+                    <form action="/action_page.php" class="form-container">
+
+                        <a class="collapse-item" asp-area="" asp-controller="AllRequest" asp-action="AllRequest">
+                            <h3 style="text-align:right; color:red;">X</h3>
+                        </a>
+
+                        <h1>Create Request</h1>
+
+                        <label for="request"><b>Request made</b></label>
+                        <input type="text" id="requestmade" name="request" required>
+
+                        <label for="request"><b>Guest name</b></label>
+                        <input type="text" id="guestname" name="guestname" required>
+
+                        <label for="type">Type</label>
+                        <select name="type" id="requesttype">
+                            <option value="general">General</option>
+                            <option value="roomservice">Room Service</option>
+                            <option value="laundry">Laundry</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="lostnfound">Lost and Found</option>
+                        </select>
+
+                        <label for="roomnum" size="20"><b>Room Number</b></label>
+                        <input type="text" id="roomnum" name="roomnum" required>
+
+                        <label for="requestdesc"><b>Request Description</b></label>
+                        <textarea name="roomnum" rows="3" cols="55">
+                  </textarea>
+
+
+
+                        <button type="submit" class="btn">Add request</button>
+
+                    </form>
+                </div>
+
+                <div class="modal fade" id="editrequest">
+                    <form action="/action_page.php" class="form-container">
+
+                        <a class="collapse-item" asp-area="" asp-controller="AllRequest" asp-action="AllRequest">
+                            <h3 style="text-align:right; color:red;">X</h3>
+                        </a>
+
+                        <h1>Edit Request</h1>
+
+                        <label for="request"><b>Request made</b></label>
+                        <input type="text" id="requestmade" name="request" value="Order for Food">
+
+                        <label for="request"><b>Guest name</b></label>
+                        <input type="text" id="guestname" name="guestname" value="Rushiddin">
+
+                        <label for="type">Type</label>
+                        <select name="type" id="requesttype">
+                            <option value="general">General</option>
+                            <option value="roomservice" selected>Room Service</option>
+                            <option value="laundry">Laundry</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="lostnfound">Lost and Found</option>
+                        </select>
+
+                        <label for="roomnum" size="20"><b>Room Number</b></label>
+                        <input type="text" id="roomnum" name="roomnum" value="236" required>
+
+                        <label for="requestdesc"><b>Request Description</b></label>
+                        <textarea name="roomnum" rows="3" cols="55">Help him order roasted chickenx1 and coca-colax1
+                  </textarea>
+
+                        <label for="status" size="20"><b>Status</b></label>
+                        <input type="text" id="status" name="status" value="In Process" required>
+
+
+
+
+
+                        <button type="submit" class="btn">Update request</button>
+
+                    </form>
+                </div>
+
+                <div style="overflow-y:auto;">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Guest Name</th>
+                                        <th>Type</th>
+                                        <th>Request Made</th>
+                                        <th>Room No.</th>
+                                        <th>Date and Time </th>
+                                        <th>Staff-in charge</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Rushiddin</td>
+                                        <td>Room Service</td>
+                                        <td>
+                                            <a href="#editrequest"
+                                               data-toggle="modal">Order food </a>
+                                        </td>
+                                        <td>236</td>
+                                        <td>19/2/2021 13:45:03</td>
+                                        <td>Valerie</td>
+                                        <td>Open</td>
+                                    </tr>
+                                    <tr>
+
+                                        <td>2</td>
+                                        <td>Alwin</td>
+                                        <td>Laundry</td>
+                                        <td>Wash blankets</td>
+                                        <td>328</td>
+                                        <td>19/2/2021 13:48:32</td>
+                                        <td>Macy</td>
+                                        <td>Open</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Alex</td>
+                                        <td>Room Service</td>
+                                        <td>Order food</td>
+                                        <td>130</td>
+                                        <td>19/2/2021 13:30:01</td>
+                                        <td>Ron</td>
+                                        <td>Open</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Farin</td>
+                                        <td>Maintenance</td>
+                                        <td>Operate TV</td>
+                                        <td>220</td>
+                                        <td>19/2/2021 13:52:59</td>
+                                        <td>Macy</td>
+                                        <td>Open</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Daniel</td>
+                                        <td>General</td>
+                                        <td>Top up water bottle</td>
+                                        <td>450</td>
+                                        <td>19/2/2021 13:55:27</td>
+                                        <td>Valerie</td>
+                                        <td>Open</td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- End of Main Content -->

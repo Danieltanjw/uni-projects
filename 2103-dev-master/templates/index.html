@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Welcome!</title>
+{% endblock %}
+
+
+{% block body %}
+<div class="Content">
+    <section class="search-section">
+        <div class="container">
+            <form method="POST" action="{{url_for('listings')}}" class="col s12">
+                <input type="hidden" name="type" value="filter">
+                <div class="row">
+                    <div class="input-field col s2">
+                        <select id="pax" name="pax" class="black-text" type="" class="validate" required="required">
+                            <option value="" disabled selected class="black-text">Pax
+                            </option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                        </select>
+                        <label class="black-text">Number of Pax</label>
+                    </div>
+                    <div class="input-field col s2">
+                        <select id=area" name="area" class="black-text" class="validate" required="required">
+                            <option value="All" selected class="black-text">All</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                        </select>
+                        <label class="black-text">Area</label>
+                    </div>
+                    <div class="input-field col s3">
+                        <input id="startDate" name="startDate" class="black-text" type="text" class="datepicker"
+                            class="validate" required="required">
+                        <label for="startDate" class="black-text">Start Date</label>
+                    </div>
+                    <div class="input-field col s3">
+                        <input id="endDate" name="endDate" class="black-text" type="text" class="datepicker"
+                            class="validate" required="required">
+                        <label for="endDate" class="black-text">End Date</label>
+                    </div>
+                    <div class="input-field col s2">
+                        <button class="btn-floating waves-effect waves-light" type="submit" value="submit">
+                            <i class="material-icons right">search
+                            </i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- HERO CAROU -->
+    <div class="slider">
+        <ul class="slides">
+            <li>
+                <img src="/static/assets/temp2.jpg"> <!-- random image -->
+                <div class="caption left-align">
+                    <h1>Welcome</h1>
+                </div>
+            </li>
+            <li>
+                <img src="/static/assets/temp4.jpg"> <!-- random image -->
+                <div class="caption left-align">
+                    <h3>Book a hotel in Singapore today</h3>
+                    <h5 class="light grey-text text-lighten-3">Its time to relax</h5>
+                </div>
+            </li>
+            <li>
+                <img src="/static/hotel_images/Campbell_Inn.jpg"> <!-- random image -->
+                <div class="caption left-align">
+                    <h3>We do the work for you!</h3>
+                    <h5 class="light grey-text text-lighten-3">Just pick and go</h5>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <section>
+        <div class="row ">
+            <div class="col l12 ">
+                <h4>Top Rated Hotels</h4>
+                <div class="scrollbar-hidden" style="overflow:auto; display:flex;">
+                    {% if hotelData is defined %}
+                    {% for item in hotelData %}
+                        <div class="card small" style="min-width:350px;width:350px;margin:5px;">
+                            <div class="card-image waves-effect waves-block waves-light">
+                                <img class="activator"
+                                    src="/static/hotel_images/{{ item['hotel_image'] }}.jpg"
+                                    style="width:400px;height:250px;">
+                            </div>
+                            <div class="card-content">
+                                <span
+                                    class="card-title activator grey-text text-darken-4">{{ item['hotel_name'] }}<i
+                                        class="material-icons right">more_vert</i></span>
+                                
+                                <span>{{ item['averagerating'] }} </span> <span class="Stars"
+                                    style="--rating: {{ item['averagerating']|float }};"> </span>
+    
+                            </div>
+                            <div class="card-reveal"  style="width:350px;margin:5px;">
+                                <span class="card-title  grey-text text-darken-4">{{ item['hotel_name'] }}<i
+                                        class="material-icons right">close</i></span>
+    
+                                <ul>
+                                    <label> address : </label>
+                                    <li> {{ item['hotel_addr'] }}</li>
+                                    <label> email : </label>
+                                    <li> {{ item['hotel_email'] }}</li>
+                                    <label> contact : </label>
+                                    <li> {{ item['hotel_contact'] }}</li>
+                                </ul>
+                                {% for item in hoteldata %}
+                                <span class="Stars" style="--rating: {{ item['averagerating']|float }};"> </span>
+                                <p> {{ item['averagerating'] }} / 5 stars</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                    {% else %}
+                    <!-- filter returns no hotels/rooms -->
+                    {% endif %}
+                </div>
+            </div>	
+        </div>
+    </section>
+    {% endblock %}
+
+    {% block scripts %}
+    <script>
+        $(document).ready(function () {
+            $('#startDate').datepicker({
+                format: 'yyyy-mm-dd',
+                minDate: new Date()
+            });
+        });
+
+        $(document).ready(function () {
+            $('#endDate').datepicker({
+                format: 'yyyy-mm-dd',
+                minDate: new Date()
+            });
+        });
+
+        $(document).ready(function () {
+            $('.slider').slider();
+        });
+
+    </script>
+    {% endblock %}

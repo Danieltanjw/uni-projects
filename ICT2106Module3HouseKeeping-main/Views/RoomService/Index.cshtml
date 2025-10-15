@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Room Service Test";
+    string[] tableHeaders = new string[] { "Test", "One", "Two", "Three" };
+}
+@model List<ICT2106Module3.Models.ItemsForRequest>
+<div class="table" id="wrapper">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                @{
+                    foreach (var head in tableHeaders)
+                    {
+                        <th>
+                            @head
+                        </th>
+                    }
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                if (Model != null)
+                {
+                <td>1FIRST @Model What sia</td>
+                foreach (var Data in Model)
+                {
+    <tr>
+        <td>2SECOND @Data</td>
+        <td>2SECOND @Data.itemName</td>
+    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td>What the hell</td>
+                </tr>
+            }
+            }
+            </tbody>
+        </table>
+</div>

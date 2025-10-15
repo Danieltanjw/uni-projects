@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Checkout</title>
+{% endblock %}
+
+
+{% block body %}
+
+<div class="container">
+  <form method="POST" action="/checkout">
+  <h2>Cart</h2>
+  <table class="striped">
+    <thead>
+      <tr>
+        <th>Hotel</th>
+        <th>Booking Details</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for item in cartItems %}
+      <tr>
+        <td><img src="/static/hotel_images/{{item['hotel_img']}}.jpg" style="width: 250px">
+          <p>{{item['hotel_name']}}</p>
+        </td>
+        <td>
+          <p>Dates: {{item['start_date']}} to {{item['end_date']}}</p>
+          <p>Pax: {{item['pax']}}</p>
+          <p>Room Type: {{item['room_type']}}</p>
+          <p>Quantity: {{item['quantity']}}</p>
+        </td>
+        <td>
+          <p>Price: {{item['price']}}</p>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <br>
+  {% if "cart" in session %}
+  <center>
+      <button class="btn waves-effect waves-light" type="submit" name="action">Proceed to Checkout
+        <i class="material-icons right">send</i>
+      </button>
+  </center>
+  {% else %}
+  <p> Cart is Empty </p>
+  {% endif %}
+  <br>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Login Page</title>
+{% endblock %}
+
+
+{% block body %}
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for msg in messages %}
+<div class="container center">
+    <p>{{msg}}</p>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="container">
+    <div class="card myCard">
+        <div class="row valign-wrapper center-align">
+            <div class="col s6 hide-on-small-only login-sub">
+                <img class="responsive-img" src="{{ url_for('static', filename='assets/login-sub2.svg')}}">
+                <h6 class="black-text">New here?</h6>
+                <a href="/register">Register</a>
+            </div>
+
+            <form method="POST" action="#" class="col s12 m6">
+                <div class="row">
+                    <object class="icon" type="image/svg+xml"
+                        data="{{ url_for('static', filename='assets/user.svg')}}"></object>
+
+                    <h4 class="center login-text"><b>WELCOME</b></h4>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">account_circle</i>
+                        <input id="Email" name="Email" type="text" class="validate" required="required">
+                        <label for="Email">Email</label>
+                    </div>
+
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">lock</i>
+                        <input id="password" type="password" name="password" class="validate" required="required">
+                        <label for="password">Password</label>
+                    </div>
+
+                    <button type="submit" value="submit"
+                        class="btn waves-effect waves-light black right login-button">Log
+                        in</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

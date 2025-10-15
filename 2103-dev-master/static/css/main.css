@@ -1,0 +1,146 @@
+* {
+    font-family: 'Poppins';
+}
+
+body
+{
+    background-color:#FDFDFD;
+}
+
+.logo
+{
+    color:black;
+    padding:20px;
+}
+
+.profile
+{
+    padding:20px;
+}
+
+.login-text
+{
+    margin-top: 50px;
+}
+
+.login-button
+{
+    margin-bottom: 20px;
+}
+
+.link-text
+{
+    color: black;
+}
+
+.icon
+{
+    max-width: 100px;
+}
+
+.login-page
+{
+    margin-top: 50px;
+}
+
+.container
+{
+    margin-top: 50px;
+}
+
+.myCard
+{
+    padding:30px;
+}
+
+.hero-slider
+{
+    height:90vh;
+}
+
+/* .carousel.carousel-slider .carousel-fixed-item.with-indicators
+{
+    top:30%;
+    background-color: rgba(0, 0, 0, 0.8);
+} */
+
+.select-dropdown.dropdown-trigger
+{
+    color:black;
+}
+
+.page-footer
+{
+    background-color: #F7F7F7 !important;
+}
+
+.dropdown-content
+{
+    width:300px !important;
+}
+
+.profile-img
+{
+    height:100px !important;
+}
+
+.collapsible-body.account
+{
+    height: 450px;
+}
+
+.modal-content
+{
+    height: 500px;
+}
+
+.card .card-title
+{
+    font-size: 16px;
+}
+
+.mymodal
+{
+    width: 95%;
+    min-height: 85%;
+}
+
+.Stars {
+	 --star-size: 20px;
+	 --star-color: gray;
+	 --star-background: orange;
+    --percent: calc(var(--rating) / 5 * 100%);
+	 display: inline-block;
+	 font-size: var(--star-size);
+	 font-family: Times;
+	 line-height: 1;
+}
+ .Stars::before {
+	 content: '★★★★★';
+	 letter-spacing: 3px;
+	 background: linear-gradient(90deg, var(--star-background) var(--percent), var(--star-color) var(--percent));
+	 -webkit-background-clip: text;
+	 -webkit-text-fill-color: transparent;
+}
+.Stars:last-child {
+    margin-right: 0;
+}
+
+.dashboard-panel
+{
+    max-height: 350px;
+    overflow: scroll;
+}
+.reviews-panel {
+    max-height: 200px;
+    overflow:auto;
+}
+
+.scrollbar-hidden::-webkit-scrollbar{
+    width:0;
+}
+
+.parallax-container
+{
+    height:250px !important;
+}

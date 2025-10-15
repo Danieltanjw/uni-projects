@@ -1,0 +1,21 @@
+﻿@model ICT2106Module3.Models.LostAndFound
+@{
+    Layout = null;
+}
+@using (Html.BeginForm("CreateLostItem", "LostAndFound", FormMethod.Post, new { onsubmit = "return SubmitForm(this)" }))
+{
+    @Html.HiddenFor(model => model.lostAndFoundID)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.foundItemDetails, new { @class = "control-label" })
+        @Html.EditorFor(model => model.foundItemDetails, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.foundLocation, new { @class = "control-label" })
+        @Html.EditorFor(model => model.foundLocation, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Submit" class="btn btn-primary"/>
+        <input type="reset" value="Reset" class="btn btn-warning"/>
+    </div>
+}

@@ -1,0 +1,11 @@
+﻿USE [ApplicationContext-1]
+INSERT INTO ItemsForRequestTable(itemsForRequestId, itemName, itemType, itemPrice) VALUES
+    ('B07W6Q69FZ', 'Beer', 'BarFridge',    10),
+    ('8888002081836', 'Sprite', 'BarFridge', 5),
+    ('8888002087005', 'Coke', 'BarFridge', 5),
+    ('B006OMYKJ0','Orange Juice', 'BarFridge', 5),
+    ('B006OMZNPK','Apple Juice', 'BarFridge', 5),
+    ('3068320055008', 'Mineral Water', 'BarFridge', 5),
+    ('4890008452309', 'Soda Water', 'BarFridge', 5),
+    ('5449000096111', 'Tonic Water', 'BarFridge', 5),
+    ('B00FYI7YYS', 'Nuts', 'BarFridge'    ,5)

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Register Page</title>
+{% endblock %}
+
+
+{% block body %}
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for msg in messages %}
+<div class="container center">
+    <p>{{msg}}</p>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+<div class="container">
+    <div class="card myCard">
+        <div class="row valign-wrapper center-align">
+            <div class="col s6 hide-on-small-only login-sub">
+                <img class="responsive-img" src="{{ url_for('static', filename='assets/register-sub.svg')}}">
+                <h6 class="black-text">Have an Exisitng Account?</h6>
+                <a href="/login">Login</a>
+            </div>
+
+            <form method="POST" action="#" class="col s12 m6">
+                <div class="row">
+                    <object class="icon" type="image/svg+xml"
+                        data="{{ url_for('static', filename='assets/user.svg')}}"></object>
+
+                    <h4 class="center login-text"><b>SIGN UP</b></h4>
+                    <div class="input-field col s6">
+                        <i class="material-icons prefix">face</i>
+                        <input id="fname" name="fname" type="text" class="validate" required="required">
+                        <label for="fname">First Name</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <i class="material-icons prefix">face</i>
+                        <input id="lname" name="lname" type="text" class="validate" required="required">
+                        <label for="lname">Last Name</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <i class="material-icons prefix">sentiment_very_satisfied</i>
+                        <input id="DOB" type="text" class="datepicker" name="DOB" class="validate" required="required">
+                        <label for="DOB">DOB</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <i class="material-icons prefix">local_phone</i>
+                        <input type="number" class="validate" required="required" name="contact" />
+                        <label for="contact">Contact</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <i class="material-icons prefix">home</i>
+                        <input id="address" name="address" type="text" class="validate" required="required">
+                        <label for="address">Address</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <i class="material-icons prefix">home</i>
+                        <input type="number" class="validate" required="required" name="postal" />
+                        <label for="postal">Postal</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">account_circle</i>
+                        <input id="Email" name="Email" type="text" class="validate" required="required">
+                        <label for="Email">Email</label>
+                    </div>
+
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">lock</i>
+                        <input id="password" type="password" name="password" class="validate" required="required">
+                        <label for="password">Password</label>
+                    </div>
+
+                    <button type="submit" value="submit"
+                        class="btn waves-effect waves-light black right login-button">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function () {
+        $('#DOB').datepicker({
+            yearRange: [1950, 2020],
+            format: 'yyyy-mm-dd'
+        });
+    });
+</script>
+{% endblock %}

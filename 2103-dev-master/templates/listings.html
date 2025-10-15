@@ -1,0 +1,358 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Listings</title>
+{% endblock %}
+
+
+{% block body %}
+<div id="index-banner" class="parallax-container" style="background-color:teal">
+    <div class="section no-pad-bot">
+        <div class="container">
+            <h1 class="header center teal-text text-lighten-2">Listing Display</h1>
+        </div>
+    </div>
+    <div class="parallax"><img src="/static/assets/temp2.jpg"></div> <!-- Put background image here -->
+</div>
+
+<section>
+
+    <div class="row">
+        <div class="col s12 m4 l3">
+            <!-- Note that "m4 l3" was added -->
+            <h5>Filters</h5>
+            <form action="#" method="POST">
+                <input type="hidden" name="type" value="filter">
+                <h6>Dates</h6>
+
+                <div class="row">
+
+                    <div class="input-field col s6">
+                        {% if filter is not defined %}
+                        <input id="startDate" value="" name="startDate" class="black-text validate" type="text"
+                            required="required" class="datepicker">
+                        {% else %}
+                        <input id="startDate" value="{{ filter['start_date'] }}" name="startDate" class="black-text"
+                            type="text" class="datepicker">
+                        {% endif %}
+                        <label for="startDate" class="black-text">Start Date</label>
+                    </div>
+                    <div class="input-field col s6">
+                        {% if filter is not defined %}
+                        <input id="endDate" value="" name="endDate" class="black-text validate" type="text"
+                            class="datepicker" required="required">
+                        {% else %}
+                        <input id="endDate" value="{{ filter['end_date'] }}" name="endDate" class="black-text"
+                            type="text" class="datepicker">
+                        {% endif %}
+                        <label for="endDate" class="black-text">End Date</label>
+                    </div>
+                </div>
+
+                <h6>Amenities</h6>
+                {% for amenity in amenities %}
+                <p>
+                    <label>
+                        {% if filter is defined and amenity['amenity_name'] in filter['amenities'] %}
+                        <input type="checkbox" class="filled-in" checked="checked" name="amenities"
+                            value="{{ amenity['amenity_name'] }}" />
+                        {% else %}
+                        <input type="checkbox" class="filled-in" name="amenities"
+                            value="{{ amenity['amenity_name'] }}" />
+                        {% endif %}
+                        <span>{{ amenity.get('amenity_name') }}</span>
+                    </label>
+                </p>
+                {% endfor %}
+                <h6>Price Limit</h6>
+                <p class="range-field" name="price">
+                    <input type="range" id="test5" min="0" max="100" />
+                </p>
+                <h6>Number of Pax</h6>
+                <select class="black-text" name="pax" class="validate" required="required">
+                    {% if filter is not defined %}
+                    <option value="" disabled selected class="black-text">Pax</option>
+                    {% endif %}
+                    {% for n in range(8) %}
+                    {% if filter is defined and n+1 == filter['pax']|int %}
+                    <option value="{{ n+1}}" selected>{{ n+1}}</option>
+                    {% else %}
+                    <option value="{{ n+1}}">{{ n+1}}</option>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+                <h6>Select Area</h6>
+                <select class="black-text" class="validate" required="required" name="area">
+                    {% if filter is not defined %}
+                    <option value="" disabled selected class="black-text">All</option>
+                    {% endif %}
+                    {% set area = ["All", "North", "South", "East", "West"] %}
+                    {% for n in range(5) %}
+                    {% if filter is defined and area[n] == filter['area'] %}
+                    <option value="{{ area[n] }}" selected>{{ area[n] }}</option>
+                    {% else %}
+                    <option value="{{ area[n] }}">{{ area[n] }}</option>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+                <button class="btn waves-effect waves-light" type="submit" name="filter-submit">Search
+            </form>
+
+        </div>
+
+        <div class="col s12 m8 l9">
+            <div class="row">
+                {% if hotelData is defined %}
+                {% for item in hotelData %}
+                <div class="col s4">
+
+                    <div class="card small">
+                        <div class="card-image waves-effect waves-block waves-light">
+                            <img class="activator"
+                                src="/static/hotel_images/{{ hotelData[item][0]['hotel_image'] }}.jpg"
+                                style="width:450px;height:300px;">
+                        </div>
+                        <div class="card-content">
+                            <span
+                                class="card-title activator grey-text text-darken-4">{{ hotelData[item][0]['hotel_name'] }}<i
+                                    class="material-icons right">more_vert</i></span>
+                            {% for ratingItem in ratings %}
+
+                            {% if ratingItem['review_hotel_name'] == hotelData[item][0]['hotel_name'] %}
+
+                            <span>{{ ratingItem['ratings'] }} </span> <span class="Stars"
+                                style="--rating: {{ ratingItem['ratings']|float }};"> </span>
+
+                            {% endif %}
+
+                            {% endfor %}
+                            <p><a class="modal-trigger" href="#hotel-{{ hotelData[item][0]['hotel_id'] }}">View
+                                    Details</a>
+                            </p>
+
+                        </div>
+                        <div class="card-reveal">
+                            <span class="card-title grey-text text-darken-4">{{ hotelData[item][0]['hotel_name'] }}<i
+                                    class="material-icons right">close</i></span>
+
+                            <ul>
+                                <label> address : </label>
+                                <li> {{ hotelData[item][0]['hotel_addr'] }}</li>
+                                <label> email : </label>
+                                <li> {{ hotelData[item][0]['hotel_email'] }}</li>
+                                <label> contact : </label>
+                                <li> {{ hotelData[item][0]['hotel_contact'] }}</li>
+                            </ul>
+                            {% for ratingItem in ratings %}
+                            {% if ratingItem['review_hotel_name'] == hotelData[item][0]['hotel_name'] %}
+                            <span class="Stars" style="--rating: {{ ratingItem['ratings']|float }};"> </span>
+                            <p> {{ ratingItem['ratings'] }} / 5 stars</p>
+                            {% endif %}
+                            {% endfor %}
+
+
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <!-- filter returns no hotels/rooms -->
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% for item in hotelData %}
+<div id="hotel-{{ hotelData[item][0]['hotel_id'] }}" class="modal modal-fixed-footer mymodal">
+    <div class="modal-content">
+        <div class="row">
+            <h4>{{ hotelData[item][0]['hotel_name'] }}</h4>
+            <div class="col s12 m4">
+                <div class="row">
+                    <img class="responsive-img" src="/static/hotel_images/{{ hotelData[item][0]['hotel_image'] }}.jpg">
+                </div>
+                <div class="row" style="width:100%;height:150px;">
+                    <h6>Hotel peak season</h6>
+                    <canvas id="canvas-{{ hotelData[item][0]['hotel_id'] }}"></canvas>
+                    <!-- <img src="/static/assets/tempchart2.png" style="width:100%; height:auto"> -->
+                </div>
+            </div>
+
+            <div class="col s12 m8">
+                <ul>
+                    <label> address : </label>
+                    <li> {{ hotelData[item][0]['hotel_addr'] }}</li>
+                    <label> email : </label>
+                    <li> {{ hotelData[item][0]['hotel_email'] }}</li>
+                    <label> contact : </label>
+                    <li> {{ hotelData[item][0]['hotel_contact'] }}</li>
+                </ul>
+                {% for ratingItem in ratings %}
+                {% if ratingItem['review_hotel_name'] == hotelData[item][0]['hotel_name'] %}
+                <span class="Stars" style="--rating: {{ ratingItem['ratings']|float }};"> </span>
+                <p> {{ ratingItem['ratings'] }} / 5 stars</p>
+                {% endif %}
+                {% endfor %}
+
+                <div class="row reviews-panel">
+                    <ul class="collection">
+                        {% for data in reviewsData %}{% for reviews in data %}
+                        {% if (reviews['hotel_id'] == hotelData[item][0]['hotel_id']) %}
+                        <li class="collection-item avatar">
+                            <img src="/static/assets/user.svg" alt="" class="circle profile-img">
+                            <span class="title">Reviews</span> <label> commented
+                                : {{ reviews['reviewed_date'] }}</label>
+                            <span class="Stars" style="--rating: {{ reviews['ratings']|float }};"> </span>
+
+                            <p> {{ reviews['comments'] }}
+                            </p>
+
+                        </li>
+
+
+                        {% endif %}{% endfor %}{% endfor %}
+
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- chart js -->
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"
+                integrity="sha512-d9xgZrVZpmmQlfonhQUvTR7lMPtO7NkZMkA0ABN3PHCbKA5nqylQ/yWlFAyY6hYgdF1Qh6nYiuADWwKB4C2WSw=="
+                crossorigin="anonymous"></script>
+
+            <script>
+                Chart.defaults.global.responsive = false;
+
+                // define the chart data
+                var chartData = {
+                    labels: [{% for data in crowdData %} {% if (data['ho_id'] == hotelData[item][0]['hotel_id'])%} "{{data['month']}}", {% endif %}{% endfor %}],
+                datasets: [{
+                    label: 'Crowd Data',
+                    fill: true,
+                    lineTension: 0.1,
+                    backgroundColor: "rgba(75,192,192,0.4)",
+                    borderColor: "rgba(75,192,192,1)",
+                    borderCapStyle: 'butt',
+                    borderDash: [],
+                    borderDashOffset: 0.0,
+                    borderJoinStyle: 'miter',
+                    pointBorderColor: "rgba(75,192,192,1)",
+                    pointBackgroundColor: "#fff",
+                    pointBorderWidth: 1,
+                    pointHoverRadius: 5,
+                    pointHoverBackgroundColor: "rgba(75,192,192,1)",
+                    pointHoverBorderColor: "rgba(220,220,220,1)",
+                    pointHoverBorderWidth: 1,
+                    pointRadius: 1,
+                    pointHitRadius: 10,
+                    data: [{% for data in crowdData %} {% if (data['ho_id'] == hotelData[item][0]['hotel_id'])%} "{{data['crowd']}}", {% endif %}{% endfor %}],
+                spanGaps: false
+                            }]
+                        }
+
+                // get chart canvas
+                var ctx = document.getElementById("canvas-{{hotelData[item][0]['hotel_id']}}").getContext("2d");
+
+                // create the chart using the chart canvas
+                var myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: chartData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+
+            </script>
+
+            <div class="col s12 m12">
+                <form id="my-form-{{ hotelData[item][0]['hotel_id'] }}" method="POST"
+                    action="{{ url_for('listings', filter=filter) }}">
+                    <input type="hidden" name="type" value="booking">
+                    <input name="hidden-hotel-id" value="{{ hotelData[item][0]['hotel_id'] }}" type="text"
+                        style="display: none;">
+
+                    <table class="striped">
+                        <thead>
+                            <tr>
+                                <th>Accomodation Type</th>
+                                <th>Best Price</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            {% for roomtype in hotelData[item][1] %}
+                            <!-- for each room type of the room, display this form value -->
+                            <tr>
+                                <td>
+                                    <p>{{ roomtype['type'] }} room</p>
+                                    <p>{{roomtype['amenities']}}</p>
+                                    <p>{{ roomtype['roomCount'] }} Available</p>
+                                </td>
+                                <td>{{ roomtype['bestprice'] }}</td>
+                                <td>
+                                    <div class="input-field col s12">
+                                        <select
+                                            name="{{ hotelData[item][0]['hotel_id'] }}-room-type-{{ roomtype['type'] }}"
+                                            class="validate" required="required">
+                                            <option value="0" selected>-</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                        </select>
+                                        <label>Rooms to reserve</label>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- for each room type of the room, display this form value -->
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button name="booking-submit" type="submit" value="submit" form="my-form-{{ hotelData[item][0]['hotel_id'] }}"
+            class="waves-effect waves-green btn-flat green white-text">Add to booking cart
+        </button>
+        <a href="#!" class="modal-close waves-effect waves-green btn-flat">close</a>
+    </div>
+</div>
+{% endfor %}
+
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function () {
+        $('#startDate').datepicker({
+            format: 'yyyy-mm-dd',
+            minDate: new Date()
+        });
+    });
+
+    $(document).ready(function () {
+        $('#endDate').datepicker({
+            format: 'yyyy-mm-dd',
+            minDate: new Date()
+        });
+    });
+
+    $(document).ready(function () {
+        $('.modal').modal();
+    });
+</script>
+{% endblock %}

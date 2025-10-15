@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Checkout</title>
+{% endblock %}
+
+
+{% block body %}
+<!-- JavaScripts for form validation -->
+<script>
+function validateForm() {
+  var fname = document.forms["checkout"]["fname"].value;
+  if (Number(fname)) {
+    alert("First Name cannot contain numbers!");
+    return false;
+  }
+
+  var lname = document.forms["checkout"]["lname"].value;
+  if (Number(lname)) {
+    alert("Last Name cannot contain numbers!");
+    return false;
+  }
+
+  var cardno = document.forms["checkout"]["cardno"].value;
+  if (cardno.toString().length !== 16) {
+    alert("Card number must have 16 digits!");
+    return false;
+  }
+  else if(!cardno.match(/^\d+/)) {
+    alert("Please only enter numeric characters! (card number)")
+    return false;
+  }
+
+  var expmonth = document.forms["checkout"]["expmonth"].value;
+  if (expmonth.toString().length !== 2) {
+    alert("Expiry Month must have 2 digits!");
+    return false;
+  }
+  else if(!expmonth.match(/^\d+/)) {
+    alert("Please only enter numeric characters (expiry month)!")
+    return false;
+  }
+
+  var expyear = document.forms["checkout"]["expyear"].value;
+  if (expyear.toString().length !== 4) {
+    alert("Expiry Year must have 4 digits!");
+    return false;
+  }
+  else if(!expyear.match(/^\d+/)) {
+    alert("Please only enter numeric characters! (expiry year)")
+    return false;
+  }
+
+  var cvv = document.forms["checkout"]["cvv"].value;
+  if (cvv.toString().length !== 3) {
+    alert("CVV must have 3 digits!");
+    return false;
+  }
+  else if(!cvv.match(/^\d+/)) {
+    alert("Please only enter numeric characters! (cvv)")
+    return false;
+  }
+}
+
+</script>
+<!-- End form validation -->
+
+<div class="row">
+  <div class="col s8 push-s2">
+    <div class="container">
+      <form name="checkout" method="POST" onsubmit="return validateForm()" action="/processcheckout" > <!-- Add Form Action here -->
+        <div class="row">
+          <div class="col s8">
+            <h3>Payment</h3>
+            <label>Accepted Cards</label>
+            <div class="icon-container">
+              <i class="fa fa-cc-visa" style="color:navy;"></i>
+              <i class="fa fa-cc-amex" style="color:blue;"></i>
+              <i class="fa fa-cc-mastercard" style="color:red;"></i>
+            </div>
+                First Name: <input type="text" name="fname" placeholder="John" required>
+                Last Name: <input type="text" name="lname" placeholder="Doe" required>
+                16 Digit Card <input type="text" name="cardno" placeholder="XXXXXXXXXXXXXXXX" required>
+                <div class="row">
+                  <div class="col s6">
+                    Expiry Month: <input type="text" name="expmonth" placeholder="MM" required>
+                  </div>
+                  <div class="col s6">
+                    Expiry Year: <input type="text" name="expyear" placeholder="YYYY" required >
+                  </div>
+                </div>
+                CVV: <input type="text" name="cvv" placeholder="123" required>
+          </div>
+      </div>
+        <input type="submit" value="Submit" class="btn">
+            </form>
+  </div>
+</div>
+
+
+</div>
+
+{% endblock %}

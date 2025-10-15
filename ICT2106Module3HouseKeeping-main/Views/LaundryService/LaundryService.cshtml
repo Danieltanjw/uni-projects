@@ -1,0 +1,822 @@
+@{
+    ViewData["Title"] = "Laundry Service";
+}
+
+<!-- Page Wrapper -->
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .hidden {
+        position: absolute;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    input[type=checkbox] + label {
+        background-color: white;
+        color: #B3965A;
+    }
+
+    input[type=checkbox]:checked + label {
+        background-color: #B3965A;
+        color: white;
+    }
+    /* Button used to open the contact form - fixed at the bottom of the page */
+    .open-button {
+        background-color: #555;
+        color: white;
+        padding: 16px 20px;
+        border: none;
+        cursor: pointer;
+        opacity: 0.8;
+        position: fixed;
+        bottom: 23px;
+        right: 28px;
+        width: 280px;
+    }
+    /* The popup form - hidden by default */
+    .form-popup {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        right: 15px;
+        border: 3px solid #f1f1f1;
+        z-index: 9;
+    }
+    /* Add styles to the form container */
+    .form-container {
+        max-width: 500px;
+        padding: 10px;
+        background-color: white;
+    }
+        /* Full-width input fields */
+        .form-container input[type=text], textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 5px 0 22px 0;
+            border: none;
+            background: #f1f1f1;
+        }
+            /* When the inputs get focus, do something */
+            .form-container input[type=text]:focus, .form-container input[type=password]:focus {
+                background-color: #ddd;
+                outline: none;
+            }
+        /* Set a style for the submit/login button */
+        .form-container .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px 20px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+        /* Add a red background color to the cancel button */
+        .form-container .cancel {
+            background-color: red;
+        }
+        /* Add some hover effects to buttons */
+        .form-container .btn:hover, .open-button:hover {
+            opacity: 1;
+        }
+
+    .hidden, #editrequestt {
+        position: absolute;
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+
+<script type="text/javascript">
+
+
+    function newbill(price, view, datatablename) {
+
+        table = document.getElementById(datatablename);
+        tr = table.getElementsByTagName("tr");
+
+        document.getElementById(price).innerHTML = "Price: $" + document.getElementById(datatablename).rows[tr.length - 1].cells[1].innerHTML;
+        document.getElementById(view).style.display = "none";
+        document.getElementById("billprice").defaultValue = document.getElementById(datatablename).rows[tr.length - 1].cells[1].innerHTML;
+        dict = {};
+        for (var i = 1; i < tr.length - 1; i++) {
+            key = document.getElementById(datatablename).rows[i].cells[0].innerHTML;
+            value = parseInt(document.getElementById(datatablename).rows[i].cells[3].innerHTML);
+            if (value != 0) {
+                dict[key] = value;
+            }
+        }
+        document.getElementById("laundryitems").defaultValue = JSON.stringify(dict);
+    }
+
+    function editbill(price, view, datatablename) {
+
+        table = document.getElementById(datatablename);
+        tr = table.getElementsByTagName("tr");
+
+        document.getElementById(price).innerHTML = "Price: $" + document.getElementById(datatablename).rows[tr.length - 1].cells[1].innerHTML;
+        document.getElementById(view).style.display = "none";
+        document.getElementById("editbillprice").defaultValue = document.getElementById(datatablename).rows[tr.length - 1].cells[1].innerHTML;
+        dict = {};
+        for (var i = 1; i < tr.length - 1; i++) {
+            key = document.getElementById(datatablename).rows[i].cells[0].innerHTML;
+            value = parseInt(document.getElementById(datatablename).rows[i].cells[3].innerHTML);
+            if (value != 0) {
+                dict[key] = value;
+            }
+        }
+        document.getElementById("editlaundryitems").defaultValue = JSON.stringify(dict);
+
+    }
+
+    function calculate(datatablename){
+        var table, tr, unit, quantity, price, total,sum;
+
+        total = 0;
+        table = document.getElementById(datatablename);
+        tr = table.getElementsByTagName("tr");
+        for (var i = 1; i < tr.length-1; i++) {
+            unit = parseFloat(document.getElementById(datatablename).rows[i].cells[2].innerHTML);
+            quantity = parseFloat(document.getElementById(datatablename).rows[i].cells[3].innerHTML);
+            price = unit * quantity;
+            total = total + price;
+            sum = total.toFixed(2);
+        }
+
+
+        document.getElementById(datatablename).rows[tr.length - 1].cells[1].innerHTML = sum;
+    }
+    function guestnamesearch() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("guestsearch");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("dataTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[1];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    function hide() {
+        document.getElementById("viewbill").style.display = "none";
+    }
+    function show() {
+        document.getElementById("viewbill").style.display = "block";
+    }
+    function hide2() {
+        document.getElementById("viewbillingnew").style.display = "none";
+    }
+    function show2() {
+        document.getElementById("viewbillingnew").style.display = "block";
+    }
+    function test(value) {
+
+        var td, count, floors, table;
+        floors = document.getElementsByName("cb");
+        table = document.getElementById("dataTable");
+        tr = table.getElementsByTagName("tr");
+            count = 0;
+        for (var i = 0; i < floors.length; i++) {
+            if (floors[i].checked == true) {
+                count++;
+            }
+        }
+        if (floors[value - 1].checked == true) {
+            for (var i = 1; i < tr.length; i++) {
+                td = document.getElementById("dataTable").rows[i].cells[4].innerHTML;
+                if (td[0] == value) {
+                    tr[i].style.display = "none";
+                }
+
+            }
+        }
+        else {
+            if (count == 0) {
+                for (var i = 1; i < tr.length; i++) {
+                    td = document.getElementById("dataTable").rows[i].cells[4].innerHTML;
+                    if (td[0] == value) {
+                        tr[i].style.display = "";
+                    }
+                    else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+            else {
+                for (var i = 1; i < tr.length; i++) {
+                    td = document.getElementById("dataTable").rows[i].cells[4].innerHTML;
+                    if (td[0] == value) {
+                        tr[i].style.display = "";
+                    }
+                }
+            }
+        }
+
+
+
+    }
+    function search() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchdes");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("dataTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[2];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    @*$(document).on("click", ".open-editrequest", function () {
+        var rowId = $(this).data('id');
+        $(".form-container #requestid").val(rowId);
+    });*@
+
+    @*function to wait 1 sec*@
+            function resolveAfter1Second(x) {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        resolve(x);
+                    }, 1000);
+                });
+            }
+
+            @*calls controller method to fetch data*@
+            async function editRequest(reqId) {
+                var url = '@Url.Action("getRoomLaundryRequest", "LaundryService")';
+                @*async task, need wait for data to be returned, thus calls to wait 1 sec*@
+                var x = await resolveAfter1Second($('.editrequestt').load(url, { requestId: reqId }));
+                getText(x);
+
+            }
+
+                async function removeRequest(reqId) {
+                var url = '@Url.Action("getRoomLaundryRequest", "LaundryService")';
+                @*async task, need wait for data to be returned, thus calls to wait 1 sec*@
+                    var x = await resolveAfter1Second($('.editrequestt').load(url, { requestId: reqId }));
+                    getTextV2(x);
+                }
+
+    @* get data returned from controller, manipulate data and put to tags *@
+    function getText(input) {
+        var elementId = document.getElementById("editrequestid");
+        var elementGuestNo = document.getElementById("editguestnum");
+        var elementPrice = document.getElementById("editprice");
+        var elementPriceInput = document.getElementById("editbillprice");
+        var elementRoomNum = document.getElementById("editroomnum");
+        var elementStatus = document.getElementById("editstatus");
+        var elementSameDay = document.getElementById("editsameday");
+
+            var aLaundry = document.getElementById("editrequestt").innerHTML;
+
+            var obj = JSON.parse(aLaundry);
+        var laundryRequestId = obj["requestId"];
+        var laundryRoomNum = obj["roomId"];
+        var laundryGuestNo = obj["guestNo"];
+        var laundryPrice = obj["laundryPrice"];
+        var laundryState = obj["requestState"];
+        var laundrySameDay = obj["sameDay"];
+
+
+        elementId.defaultValue = laundryRequestId;
+        elementRoomNum.defaultValue = laundryRoomNum;
+        elementGuestNo.defaultValue = laundryGuestNo;
+
+        elementStatus.defaultValue = laundryState;
+        elementPriceInput.defaultValue = laundryPrice
+
+        elementId.value = laundryRequestId;
+        elementRoomNum.value = laundryRoomNum;
+        elementGuestNo.value = laundryGuestNo;
+
+        elementStatus.value = laundryState;
+        elementPriceInput.value = laundryPrice
+
+        elementPrice.innerHTML = "Price: $" + obj["laundryPrice"];
+        document.getElementById("billtotal").innerHTML = obj["laundryPrice"];
+
+        if (laundrySameDay == "False") {
+            document.getElementById("editnotsameday").checked = true;
+        }
+        else {
+            document.getElementById("editissameday").checked = true;
+        }
+
+        editableCount = document.getElementById("dataTable2").children[1];
+        document.getElementById("editlaundryitems").defaultValue = obj["laundryItems"];
+        for (var i = 0; i < editableCount.childElementCount; i++) {
+            if (editableCount.rows[i].cells[0].innerHTML in JSON.parse(obj["laundryItems"])) {
+                editableCount.rows[i].cells[3].innerHTML = JSON.parse(obj["laundryItems"])[editableCount.rows[i].cells[0].innerHTML];
+            } else {
+                editableCount.rows[i].cells[3].innerHTML = 0;
+            }
+        }
+    }
+
+    function getTextV2(input) {
+        var elementId = document.getElementById("removeReqId");
+
+        var aLaundry = document.getElementById("editrequestt").innerHTML;
+        var obj = JSON.parse(aLaundry);
+
+        var laundryRequestId = obj["requestId"];
+
+        elementId.defaultValue = laundryRequestId;
+        elementId.value = laundryRequestId;
+
+    }
+
+</script>
+
+
+
+<!-- Page Wrapper -->
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+        <!-- Sidebar - Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-area="" asp-controller="Home" asp-action="Index">
+            <div class="sidebar-brand-icon rotate-n-15">
+                <i class="fas fa-broom"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">Housekeeping Module 3</div>
+        </a>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0">
+
+        <!-- Nav Item - Dashboard -->
+        <li class="nav-item active">
+            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <span>Home</span>
+            </a>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+        <!-- modules 3 pages -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseModules3" aria-expanded="true"
+               aria-controls="collapsePages">
+                <i class="fas fa-fw fa-folder"></i>
+                <span>Module 3</span>
+            </a>
+            <div id="collapseModules3" class="collapse" aria-labelledby="headingModules3" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <!--Team 5's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="GuestRoom" asp-action="GuestRoomList">Guest Room</a>
+                    <a class="collapse-item" asp-area="" asp-controller="PublicArea" asp-action="PublicAreaList">Public Area</a>
+                    <a class="collapse-item" asp-area="" asp-controller="BarFridge" asp-action="BarFridgeList">Bar Fridge</a>
+
+                    <!--Team 8's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="StaffManagement" asp-action="ManageStaff">Manage Staff</a>
+                    <a class="collapse-item" asp-area="" asp-controller="Notification" asp-action="PersonalSchedulePage">Complete Assignment</a>
+                    <a class="collapse-item" asp-area="" asp-controller="Scheduler" asp-action="OverallSchedulePage">Overall Schedule</a>
+
+                    <!--Team 3's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="AllRequest" asp-action="Index">Requests</a>
+
+                </div>
+            </div>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider d-none d-md-block">
+
+        <!-- Sidebar Toggler (Sidebar) -->
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+
+    </ul>
+    <!-- End of Sidebar -->
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                <!-- Sidebar Toggle (Topbar) -->
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <!-- Topbar Navbar -->
+                <h1>Laundry Requests</h1>
+
+                <ul class="navbar-nav ml-auto">
+
+                    <div class="topbar-divider d-none d-sm-block"></div>
+
+                    <!-- Nav Item - User Information -->
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            <!-- must throw the database name here-->
+
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">@ViewBag.name</span>
+
+
+                            <img class="img-profile rounded-circle" src="https://source.unsplash.com/QAB-WJcbgJk/60x60">
+                        </a>
+                        <!-- Dropdown - User Information -->
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Settings
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Activity Log
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+
+                </ul>
+
+            </nav>
+            <!-- End of Topbar -->
+            <!-- Begin Page Content -->
+            <a type="button"
+               class="btn btn-success"
+               href="#createrequest"
+               data-toggle="modal"
+               style="float: right; margin-right:16px">
+                Create Request
+            </a>
+            <div class="container-fluid">
+
+                <!-- Page Heading -->
+                <div class="row">
+
+                    <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+
+                        <div class="input-group">
+
+                            <input type="text" class="form-control bg-light border-0 small" onkeyup="guestnamesearch()" placeholder="Search by guest name" size="70"
+                                   aria-label="Search" aria-describedby="basic-addon2" id="guestsearch">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" onkeyup="search()" placeholder="Search by description" size="70"
+                                   aria-label="Search" aria-describedby="basic-addon2" id="searchdes">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="row">
+                            <p> Floor: &nbsp; </p>
+                            <input type="checkbox" class="hidden" name="cb" id="cb1" checked><label for="cb1" onclick="test(1)">&nbsp;&nbsp;<h3>1</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb2" checked><label for="cb2" onclick="test(2)">&nbsp;&nbsp;<h3>2</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb3" checked><label for="cb3" onclick="test(3)">&nbsp;&nbsp;<h3>3</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb4" checked><label for="cb4" onclick="test(4)">&nbsp;&nbsp;<h3>4</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb5" checked><label for="cb5" onclick="test(5)">&nbsp;&nbsp;<h3>5</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <input type="checkbox" class="hidden" name="cb" id="cb6" checked><label for="cb6" onclick="test(6)">&nbsp;&nbsp;<h3>6</h3> &nbsp; &nbsp;</label>&nbsp;
+                            <br />
+                        </div>
+
+
+
+                    </form>
+
+
+                </div>
+                <br />
+
+                <!--Create new laundry modal-->
+                <div class="modal fade" id="createrequest">
+                    <form method="post" action="@Url.Action("createLaundryRequest","LaundryService")" class="form-container">
+
+                        <a class="collapse-item" asp-area="" asp-controller="LaundryService" asp-action="LaundryService">
+                            <h3 style="text-align:right; color:red;">X</h3>
+                        </a>
+
+                        <h1>Create Request</h1>
+
+                        <label for="roomnum"><b>Room Number</b></label>
+                        <input type="text" id="roomnum" name="roomnum" required>
+
+                        <label for="request"><b>Guest Id</b></label>
+                        <input type="text" id="guestname" name="guestname" required>
+
+                        <p>Same Day collection:</p>
+                        <input type="radio" id="notsameday" name="sameday" value="false" checked="checked">
+                        <label for="notsameday">No</label><br>
+                        <input type="radio" id="issameday" name="sameday" value="true">
+                        <label for="issameday">Yes</label><br>
+
+                        <label for="request" id="newbillprice"><b>Price:$0.00</b></label>
+                        <input type="text" id="billprice" name="billprice" value="" hidden>
+                        <input type="text" id="laundryitems" name="laundryitems" value="" hidden>
+                        <br>
+
+
+                        <label for="requestdesc"><b>Request Description</b></label>
+                        <textarea name="requestdesc" rows="3" cols="55">
+
+
+                  </textarea>
+
+
+                        <a type="button"
+                           class="btn btn-primary"
+                           href="#viewbillingnew"
+                           onclick="show2()"
+                           data-toggle="modal"
+                           style="float: right; background-color:#B3965A">
+                            Create Billing
+                        </a>
+                        <button type="submit" class="btn">Add request</button>
+
+                    </form>
+                </div>
+
+                <div class="modal fade" id="viewbillingnew">
+                    <form action="/action_page.php" class="form-container">
+                        <a onclick="hide2()">
+                            <h3 style="text-align:right; color:#B3965A;">X</h3>
+                        </a>
+                        <p id="temp"></p>
+                        <table class="table table-bordered" id="dataTable3" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var laundryItem in ViewBag.allLaundryItemPrice)
+                                {
+                                    <tr>
+                                        <td>@laundryItem.itemsForRequestId</td>
+                                        <td>@laundryItem.itemName</td>
+                                        <td>@laundryItem.itemPrice</td>
+                                        <td contenteditable='true' onkeyup="calculate('dataTable3')">0</td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td colspan="3">Billing Total </td>
+                                    <td>0.00 </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <a type="button"
+                           class="btn btn-success"
+                           onclick="newbill('newbillprice','viewbillingnew','dataTable3')"
+                           data-toggle="modal"
+                           style="float: right;">
+                            Save Changes
+                        </a>
+                    </form>
+                </div>
+
+                <!--Edit laundry modal-->
+                <div class="modal fade" id="editrequest">
+                    <form method="post" action="@Url.Action("updateLaundryRequest","LaundryService")" class="form-container">
+
+                        <a class="collapse-item" asp-area="" asp-controller="LaundryService" asp-action="LaundryService">
+                            <h3 style="text-align:right; color:red;">X</h3>
+                        </a>
+
+                        <h1>Edit Laundry Request</h1>
+
+                        <label for="request"><b>Request Id</b></label>
+                        <input type="text" id="editrequestid" name="editrequestid" value="">
+
+                        <label for="request"><b>Guest Id</b></label>
+                        <input type="text" id="editguestnum" name="editguestnum" value="">
+
+                        <label for="roomnum" size="20"><b>Room Number</b></label>
+                        <input type="text" id="editroomnum" name="editroomnum" value="" required>
+
+                        <p>Same Day collection:</p>
+                        <input type="radio" id="editnotsameday" name="editsameday" value="false">
+                        <label for="editnotsameday">No</label><br>
+                        <input type="radio" id="editissameday" name="editsameday" value="true">
+                        <label for="editissameday">Yes</label><br>
+
+
+                        <label for="request" id="editprice"><b>Price: $14.00</b></label>
+                        <input type="text" id="editbillprice" name="editbillprice" value="" hidden>
+                        <input type="text" id="editlaundryitems" name="editlaundryitems" value="" hidden>
+
+                        <br />
+
+
+                        @*<label for="requestdesc"><b>Request Description</b></label>
+                                  <textarea name="roomnum" rows="3" cols="55">Wash 3 t-shirts and one dress.
+                            </textarea>*@
+
+                        <label for="status" size="20"><b>Status</b></label>
+                        <input type="text" id="editstatus" name="editstatus" value="" required>
+
+
+
+
+                        <a type="button"
+                           class="btn btn-primary"
+                           href="#viewbill"
+                           onclick="show() "
+                           data-toggle="modal"
+                           style="float: right; background-color:#B3965A">
+                            View Billing
+                        </a>
+                        <button type="submit" class="btn">Update request</button>
+
+                    </form>
+                </div>
+                <div class="modal fade" id="viewbill">
+                    <form action="/action_page.php" class="form-container">
+                        <a onclick="hide()">
+                            <h3 style="text-align:right; color:#B3965A;">X</h3>
+                        </a>
+                        <p id="temp"></p>
+
+
+                        <table class="table table-bordered" id="dataTable2" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var laundryItem1 in ViewBag.allLaundryItemPrice)
+                                {
+                                    <tr>
+                                        <td>@laundryItem1.itemsForRequestId</td>
+                                        <td>@laundryItem1.itemName</td>
+                                        <td>@laundryItem1.itemPrice</td>
+                                        <td contenteditable='true' onkeyup="calculate('dataTable2')">0</td>
+
+                                    </tr>
+                                }
+
+                                <tr>
+                                    <td colspan="3">Billing Total </td>
+                                    <td id="billtotal">0.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <a type="button"
+                           class="btn btn-success"
+                           onclick="editbill('editprice', 'viewbill', 'dataTable2')"
+                           data-toggle="modal"
+                           style="float: right;">
+                            Save Changes
+                        </a>
+                    </form>
+                </div>
+
+                <!--Laundry Table-->
+                <div style="overflow-y:auto;">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Request Id.</th>
+                                        <th>Guest Id</th>
+                                        <th>Request Made</th>
+                                        <th>Price</th>
+                                        <th>Room No.</th>
+                                        <th>Date and Time </th>
+                                        <th>Same Day Collection</th>
+                                        <th>Status</th>
+                                        <th>Request Resolved Date</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @foreach (var laundry in ViewBag.allLaundryServices)
+                                    {
+                                        <tr>
+                                            <td>@laundry.Value["requestId"]</td>
+                                            <td>@laundry.Value["guestNo"]</td>
+
+                                            <td>
+                                                <a href="#editrequest"
+                                                   data-toggle="modal" data-id="@laundry.Value["requestId"]" class="editrequest"
+                                                   onclick="editRequest(@laundry.Value["requestId"])">Edit Entry </a>
+                                            </td>
+                                            <td>@laundry.Value["laundryPrice"]</td>
+                                            <td>@laundry.Value["roomId"]</td>
+                                            <td>@laundry.Value["requestDate"]</td>
+                                            <td>@laundry.Value["sameDay"]</td>
+                                            <td>@laundry.Value["requestState"]</td>
+                                            @if (@laundry.Value["requestState"].ToString() == "closed")
+                                            {
+                                                <td>@laundry.Value["requestResolvedDate"]</td>
+                                            }
+                                            else
+                                            {
+                                                <td>-</td>
+                                            }
+
+                                            @if (@laundry.Value["requestState"].ToString() != "Cancelled")
+                                            {
+                                                <td>
+                                                    <a href="#cancelrequest"
+                                                       data-toggle="modal" data-id="@laundry.Value["requestId"]" class="removerequest"
+                                                       onclick="removeRequest(@laundry.Value["requestId"])">Remove Entry </a>
+                                                </td>
+                                            }
+                                            else
+                                            {
+                                                <td>-</td>
+                                            }
+
+                                        </tr>
+                                    }
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="cancelrequest">
+                    <form method="post" action="@Url.Action("cancelLaundryRequest","LaundryService")" class="form-container">
+
+                        <a class="collapse-item" asp-area="" asp-controller="LaundryService" asp-action="LaundryService">
+                            <h3 style="text-align:right; color:red;">X</h3>
+                        </a>
+
+                        <h1>Cancel Laundry Request</h1>
+
+                        <label for="request"><b>Are you sure you want to remove this request?</b></label>
+                        <input type="text" id="removeReqId" name="removeReqId" value="" hidden="hidden">
+
+                        <br />
+
+                        <button type="submit" class="btn">Remove request</button>
+
+                    </form>
+                </div>
+
+
+
+
+
+
+                <p class="editrequestt" id="editrequestt"></p>
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- End of Main Content -->

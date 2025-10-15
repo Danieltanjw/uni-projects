@@ -1,0 +1,225 @@
+@{
+    ViewData["Title"] = "Requests";
+}
+
+<!-- Page Wrapper -->
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+        <!-- Sidebar - Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-area="" asp-controller="Home" asp-action="Index">
+            <div class="sidebar-brand-icon rotate-n-15">
+                <i class="fas fa-broom"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">Housekeeping Module 3</div>
+        </a>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0">
+
+        <!-- Nav Item - Dashboard -->
+        <li class="nav-item active">
+            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <span>Home</span>
+            </a>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+        <!-- modules 3 pages -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseModules3" aria-expanded="true"
+               aria-controls="collapsePages">
+                <i class="fas fa-fw fa-folder"></i>
+                <span>Module 3</span>
+            </a>
+            <div id="collapseModules3" class="collapse" aria-labelledby="headingModules3" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <!--Team 5's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="GuestRoom" asp-action="GuestRoomList">Guest Room</a>
+                    <a class="collapse-item" asp-area="" asp-controller="PublicArea" asp-action="PublicAreaList">Public Area</a>
+                    <a class="collapse-item" asp-area="" asp-controller="BarFridge" asp-action="BarFridgeList">Bar Fridge</a>
+
+                    <!--Team 8's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="StaffManagement" asp-action="ManageStaff">Manage Staff</a>
+                    <a class="collapse-item" asp-area="" asp-controller="Notification" asp-action="PersonalSchedulePage">Complete Assignment</a>
+                    <a class="collapse-item" asp-area="" asp-controller="Scheduler" asp-action="OverallSchedulePage">Overall Schedule</a>
+
+                    <!--Team 3's Pages-->
+                    <a class="collapse-item" asp-area="" asp-controller="AllRequest" asp-action="Index">Requests</a>
+
+                </div>
+            </div>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider d-none d-md-block">
+
+        <!-- Sidebar Toggler (Sidebar) -->
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+
+    </ul>
+    <!-- End of Sidebar -->
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                <!-- Sidebar Toggle (Topbar) -->
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <!-- Topbar Navbar -->
+                <h1>Requests</h1>
+
+                <ul class="navbar-nav ml-auto">
+
+                    <div class="topbar-divider d-none d-sm-block"></div>
+
+                    <!-- Nav Item - User Information -->
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            <!-- must throw the database name here-->
+
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">@ViewBag.name</span>
+
+
+                            <img class="img-profile rounded-circle" src="https://source.unsplash.com/QAB-WJcbgJk/60x60">
+                        </a>
+                        <!-- Dropdown - User Information -->
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Settings
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Activity Log
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+
+                </ul>
+
+            </nav>
+            <!-- End of Topbar -->
+            <!-- Begin Page Content -->
+            <div class="container-fluid">
+
+                <!-- Page Heading -->
+                <div class="row">
+
+                    <div class="col-lg-4">
+
+
+                        <div class="card shadow mb-4">
+                            <a class="collapse-item" asp-area="" asp-controller="GeneralRequest" asp-action="GeneralRequest" style="text-decoration: none; background-color: none;">
+                                <div class="card-body text-center my-auto">
+                                    <img src="~/img/generalicon.png" alt="General">
+                                    <h1 class="m-0 font-weight-bold text-primary"> General </h1>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4">
+
+
+                        <div class="card shadow mb-4">
+                            <a class="collapse-item" asp-area="" asp-controller="RoomService" asp-action="RoomService" style="text-decoration: none; background-color: none;">
+                                <div class="card-body text-center my-auto">
+
+                                    <img src="~/img/roomserviceicon.png" alt="Room Service">
+                                    <h1 class="m-0 font-weight-bold text-primary"> Room Service </h1>
+                                </div>
+                            </a>
+                        </div>
+
+
+                    </div>
+
+                    <div class="col-lg-4">
+
+
+                        <div class="card shadow mb-4">
+                            <a class="collapse-item" asp-area="" asp-controller="AllRequest" asp-action="AllRequest" style="text-decoration: none; background-color: none;">
+                                <div class="card-body text-center my-auto">
+
+                                    <img src="~/img/allicon.jpg" alt="All Requests" width="128" height="128">
+                                    <h1 class="m-0 font-weight-bold text-primary"> All Requests </h1>
+                                </div>
+                            </a>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-4">
+
+
+                        <div class="card shadow mb-4">
+                            <a class="collapse-item" asp-area="" asp-controller="Maintenance" asp-action="Maintenance" style="text-decoration: none; background-color: none;">
+                                <div class="card-body text-center my-auto">
+                                    <img src="~/img/maintenanceicon.png" alt="Maintenance" width="128" height="128">
+                                    <h1 class="m-0 font-weight-bold text-primary"> Maintenance </h1>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+
+
+                        <div class="card shadow mb-4">
+                            <a class="collapse-item" asp-area="" asp-controller="LaundryService" asp-action="LaundryService" style="text-decoration: none; background-color: none;">
+                                <div class="card-body text-center my-auto">
+                                    <img src="~/img/laundryicon.png" alt="Laundry" width="128" height="128">
+                                    <h1 class="m-0 font-weight-bold text-primary"> Laundry </h1>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+
+
+                        <div class="card shadow mb-4">
+                            <a class="collapse-item" asp-area="" asp-controller="LostAndFound" asp-action="LostAndFound" style="text-decoration: none; background-color: none;">
+                                <div class="card-body text-center my-auto">
+                                    <img src="~/img/lostandfoundicon.png" alt="Lost and Found" width="128" height="128">
+                                    <h1 class="m-0 font-weight-bold text-primary"> Lost & Found </h1>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- /.container-fluid -->
+
+        </div>
+        <!-- End of Main Content -->
